@@ -35,22 +35,18 @@ jobs:
 
           python -m pip install --upgrade pip
 
-          # Dependencias de producción con hashes.
           python -m pip install \
             --require-hashes \
             -r requirements.txt
 
-          # Dependencias para las pruebas.
           if [ -f requirements-ci.txt ]; then
             python -m pip install -r requirements-ci.txt
           else
             python -m pip install pytest
           fi
 
-          # Dependencia requerida por TestClient.
           python -m pip install httpx2 pytest-cov
 
-          # Comprobar que TestClient puede importarse.
           python -c "from fastapi.testclient import TestClient; print('TestClient OK')"
 
       - name: Ejecutar pruebas y generar cobertura
@@ -171,7 +167,7 @@ jobs:
           echo "Usuario configurado: $USER_CONFIG"
 
           case "$USER_CONFIG" in
-            10001|10001:10001|65532|65532:65532|nonroot)
+            10001|10001:10001|65532|65532:65532|nonroot|nonroot:nonroot)
               echo "Usuario no privilegiado verificado"
               ;;
             *)
