@@ -2,6 +2,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
+import hmac
 import json
 import logging
 import os
@@ -105,6 +106,7 @@ def create_app(settings=None, clock=time.time):
             passwords.append(password)
             accounts.append((username, role, hasher.hash(password)))
         app.state.unknown_hash = hasher.hash(secrets.token_urlsafe(32))
+        app.state.rate_key = secrets.token_bytes(32)
         settings.database.parent.mkdir(parents=True, exist_ok=True)
         initialize(settings.database, accounts)
         yield
@@ -222,9 +224,10 @@ def create_app(settings=None, clock=time.time):
             return page(request, "login.html", 400, csrf=fields["csrf"], notice="Credenciales no válidas.")
         now = int(clock())
         client = request.client.host if request.client else "unknown"
+        client_bucket = hmac.digest(request.app.state.rate_key, client.encode("utf-8"), "sha256").hex()
         with connect(settings.database) as db:
             user = db.execute("SELECT * FROM users WHERE username = ?", (username,)).fetchone()
-            buckets = [(f"client:{client}", 20), (f"account:{username if user else '*'}", 5)]
+            buckets = [(f"client:{client_bucket}", 20), (f"account:{username if user else '*'}", 5)]
             allowed = reserve_attempt(db, buckets, now, LOGIN_WINDOW)
         if not allowed:
             audit("login_limited")
