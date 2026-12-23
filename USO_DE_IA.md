@@ -13,6 +13,7 @@ Codex ayudó a interpretar la consigna, crear el diseño y el DFD, implementar F
 - Se acotó el ID a enteros compatibles con SQLite y se sustituyó la respuesta de validación por un mensaje genérico.
 - Se corrigió la versión transitiva de `pydantic-core` al cotejar el manifiesto con lo que resolvió pip.
 - Se sustituyó el escaneo doble de Gitleaks por una descarga oficial con SHA verificado y un escaneo explícito de todo el historial disponible.
+- Se corrigieron los hallazgos del primer análisis de SonarQube con locks de dependencias, instalación exclusiva de wheels, descarga de Gitleaks por HTTPS y eliminación del foco automático. El [triage](docs/04-sast.md) conserva las incidencias y su verificación.
 
 ## Origen y verificación de dependencias
 

@@ -2,6 +2,10 @@
 
 Repositorio público [Jyosedax/MesaSegura](https://github.com/Jyosedax/MesaSegura). La rama `main` se inicializó con el diseño y se protegió con el [ruleset activo Proteger main](https://github.com/Jyosedax/MesaSegura/rules/30281651). El código y las evidencias preparadas se revisan en `desarrollo`.
 
+El [PR #1](https://github.com/Jyosedax/MesaSegura/pull/1) está abierto como borrador. En la [ejecución inicial](https://github.com/Jyosedax/MesaSegura/actions/runs/51227965647) pasaron las pruebas, Gitleaks y dependencias. Desde entonces se configuraron las variables públicas de Sonar. Falta el secreto de análisis, la aprobación de otro integrante y la ejecución aprobada en `main`.
+
+[Configuración del ruleset recuperada de GitHub](evidencias/ruleset-main.json). Dependabot alerts está activo. El entorno `production` está restringido a la rama `main`, exige aprobación del titular y bloquea la autoaprobación y las excepciones de administrador. Falta añadir a otro integrante autorizado antes del primer despliegue.
+
 El workflow ejecuta pruebas y sube cobertura. Sonar espera al Quality Gate. Gitleaks revisa todas las referencias disponibles y el HEAD con redacción. Su binario oficial tiene checksum verificado. pip-audit revisa dependencias. Trivy bloquea por HIGH o CRITICAL, incluso si el aviso aún no tiene corrección. El contenedor ejecuta como UID 10001. Dependabot revisa Python, Docker y Actions semanalmente. Los SHA de las Actions se resolvieron por la API de los repositorios oficiales de cada Action.
 
 `publicar` solo puede ejecutarse por push a `main` y exige autorización del entorno `production`. Tiene escritura en GHCR y restaura el tar que produjo el job que escaneó la imagen. Usa una etiqueta con el commit completo y despliega el digest resultante de la misma imagen. Genera y valida `sbom.spdx.json`.
@@ -21,7 +25,7 @@ La guía de 12 páginas se usa como referencia de los pasos 1 a 8. Para este sem
 | Evidencia | Estado |
 |---|---|
 | PR aprobado desde cuenta de otro integrante | Bloqueado hasta identificar revisor |
-| Ruleset, CODEOWNERS y producción aprobada | Ruleset activo confirmado. CODEOWNERS apunta al titular. Falta añadir al compañero y configurar la aprobación de `production`. |
+| Ruleset, CODEOWNERS y producción aprobada | Ruleset y protección de `production` verificados. CODEOWNERS apunta al titular. Falta añadir al compañero y obtener la aprobación del primer despliegue. |
 | Main verde y paquete público GHCR | Pendiente |
 | SBOM y registro de despliegue de un run real | Pendiente |
 

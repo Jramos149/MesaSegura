@@ -9,7 +9,7 @@ Desde esta carpeta y con Python 3.12 instalado:
 ```powershell
 py -3.12 -m venv .venv
 $mesaPython = ".\.venv\Scripts\python.exe"
-& $mesaPython -m pip install -r requirements-dev.txt
+& $mesaPython -m pip install --only-binary=:all: --require-hashes -r requirements-dev.txt
 & $mesaPython -m pytest -q --cov=app --cov-report=term-missing --cov-report=xml
 ```
 
@@ -28,6 +28,10 @@ Abre [MesaSegura local](http://127.0.0.1:8000/). Usa los usuarios `alba` y `brun
 ## Datos y ciclo de vida
 
 SQLite usa `var/mesa.sqlite3` en local y `/data/mesa.sqlite3` dentro de la imagen. Un reinicio invalida todas las sesiones y carga las contraseñas del entorno. Los tickets sobreviven mientras exista ese archivo. En un contenedor efímero sin disco persistente, un reemplazo elimina los tickets. El diseño de demostración admite una sola instancia.
+
+## Dependencias reproducibles
+
+Los archivos `requirements*.in` declaran dependencias directas. Para regenerar los locks, usar [uv 0.14.0](https://pypi.org/project/uv/0.14.0/) y ejecutar, para cada par `.in` y `.txt`, `uv pip compile requirements.in --output-file requirements.txt --python-version 3.12 --universal --generate-hashes --only-binary=:all: --no-header`. Los jobs y la imagen solo aceptan wheels con los hashes del lock.
 
 ## Evidencias y defensa
 
