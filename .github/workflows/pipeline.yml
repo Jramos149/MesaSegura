@@ -31,13 +31,27 @@ jobs:
 
       - name: Instalar dependencias
         run: |
+          set -euo pipefail
+
           python -m pip install --upgrade pip
-          python -m pip install --require-hashes -r requirements.txt
+
+          # Dependencias de producción verificadas con hashes.
+          python -m pip install \
+            --require-hashes \
+            -r requirements.txt
+
+          # Dependencias de pruebas.
           if [ -f requirements-ci.txt ]; then
             python -m pip install -r requirements-ci.txt
           else
             python -m pip install pytest
           fi
+
+          # Necesario para FastAPI/Starlette TestClient.
+          python -m pip install httpx2
+
+          # Comprobar importación antes de pytest.
+          python -c "from fastapi.testclient import TestClient; print('TestClient OK')"
 
       - name: Ejecutar pruebas
         run: |
