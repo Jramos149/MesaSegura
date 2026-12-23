@@ -1,0 +1,3 @@
+# Configurar antes de activar la exigencia de revisión por propietario.
+# /.github/ @usuario-github-real-con-permiso-de-escritura
+# /Dockerfile @usuario-github-real-con-permiso-de-escritura
