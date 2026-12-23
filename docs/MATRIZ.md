@@ -15,7 +15,7 @@ El equipo debe confirmar el grupo del Módulo 8, la afiliación única de cada e
 
 ## Punto de reanudación
 
-1. Confirmar compañero revisor y grupo del Módulo 8. La cuenta de destino es `Jyosedax`. El repositorio `Jyosedax/MesaSegura` devolvió 404 en consulta pública.
-2. Abrir la cuenta GitHub de destino con permisos para crear y administrar el repo. Preparar el [primer PR y la protección de main](05-pipeline.md). Ningún integrante debe compartir credenciales.
+1. Confirmar compañero revisor y grupo del Módulo 8. El [repositorio público](https://github.com/Jyosedax/MesaSegura) ya existe y `main` tiene un ruleset activo.
+2. Añadir al compañero al repositorio y a CODEOWNERS. Completar la [revisión del primer PR y la configuración de producción](05-pipeline.md). Ningún integrante debe compartir credenciales.
 3. Vincular SonarQube Cloud, capturar el primer análisis y completar el triage. Tras pasar los controles y obtener las dos aprobaciones reales, publicar la imagen y configurar [Render](06-nube.md).
 4. Lanzar Monitoreo manual, comprobar correo, descargar SBOM y abrir las evidencias en sesión anónima. Completar los enlaces en [Entregas](ENTREGAS.md) y cronometrar la defensa.

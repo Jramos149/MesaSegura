@@ -1,6 +1,6 @@
 # Índice de entregas · Módulo 8
 
-Ocho bloques para completar con las URLs definitivas antes de entregar por separado. Los documentos enlazados son archivos locales. La cuenta de destino indicada es `Jyosedax`. La visibilidad y la apertura sin sesión del repositorio y de las evidencias siguen pendientes.
+Ocho bloques para completar antes de entregar por separado. El [repositorio MesaSegura](https://github.com/Jyosedax/MesaSegura) es público. El código y los documentos de implementación están en `desarrollo` hasta la revisión del PR.
 
 ## Check 1 · Propuesta y amenazas
 
