@@ -5,7 +5,7 @@
 | 1 · Diseño | 10 % | Descripción, DFD e inventario STRIDE | Bloqueado | [Modelo](01-modelo-de-amenazas.md) | Trabajo local verificado. Publicar y abrir el enlace | Diseño |
 | 2 · Riesgos | 10 % | OWASP vigente, 5 CWE y CVSS | Bloqueado | [Análisis](02-analisis-de-vulnerabilidades.md) | Cinco puntajes validados. Publicar y abrir el enlace | Diseño |
 | 3 · Aplicación | 15 % | Repositorio, permalinks y declaración de IA | Bloqueado | [Controles](03-controles.md) | Pruebas locales y Edge verificados. Publicar y comprobar permalinks | Aplicación |
-| 4 · SAST | 10 % | Proyecto público, gate, hotspots y 3 correcciones | Bloqueado | [SAST](04-sast.md) | Análisis inicial y hallazgos registrados. Configurar el secreto y verificar el gate de CI | CI |
+| 4 · SAST | 10 % | Proyecto público, gate, hotspots y 3 correcciones | Bloqueado | [SAST](04-sast.md) | Siete correcciones verificadas y gate automático del PR verde. Configurar el secreto, verificar el gate de CI y completar la evidencia de hotspots | CI |
 | 5 · Pipeline | 15 % | PR aprobado, main verde, GHCR, SBOM y ruleset | Bloqueado | [Operación](05-pipeline.md) | PR en borrador, ruleset y producción configurados. Confirmar compañero y ejecutar los controles | CI y revisor |
 | 6 · Nube | 10 % | HTTPS pública y ejecución del despliegue | Bloqueado | [Nube](06-nube.md) | Confirmar acceso al servicio Render | Operación |
 | 7 · Incidente | 10 % | Monitoreo verde, correo y captura de logs | Bloqueado | [Incidente](07-incidente.md) | Incidente local verificado. Validar producción y recepción de correo | Operación |

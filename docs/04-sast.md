@@ -20,13 +20,13 @@ El [análisis inicial del PR #1](https://sonarcloud.io/dashboard?id=Jyosedax_Mes
 | [S8544 · Docker](https://sonarcloud.io/project/issues?id=Jyosedax_MesaSegura&pullRequest=1&open=AaKguH1WyhlVb78Tls6x) | Las versiones estaban fijadas sin comprobación de integridad durante la instalación. | El lock de runtime incorpora SHA-256 y Docker exige los hashes. |
 | [S9379 · Accesibilidad](https://sonarcloud.io/project/issues?id=Jyosedax_MesaSegura&pullRequest=1&open=AaKguH0TyhlVb78Tls6r) | El foco se asignaba al campo de usuario al cargar la página. | Se eliminó el foco automático. |
 
-El seguimiento de las siete incidencias se hace en SonarQube. El análisis de CI incluye la aplicación, los workflows y el Dockerfile. El análisis inicial por sí solo no acredita el cierre ni la revisión completa de Security Hotspots.
+El análisis automático posterior del PR confirmó los **siete hallazgos cerrados como FIXED** y Quality Gate `OK` en el commit [a367c55](https://github.com/Jyosedax/MesaSegura/commit/a367c55a030a6c721b0f1f41aef607d5fe0101c3). Son seis hallazgos de seguridad y uno de accesibilidad. La [ejecución de GitHub del mismo commit](https://github.com/Jyosedax/MesaSegura/actions/runs/51229315809) volvió a aprobar pruebas, Gitleaks y dependencias. El job obligatorio `sast` aún falla por falta del secreto. El análisis de CI está configurado para incluir la aplicación, los workflows y el Dockerfile.
 
 | Evidencia | Estado |
 |---|---|
 | URL pública del proyecto | Verificado |
 | Primer análisis de main y PR | Verificado. Gate de main no calculado, gate inicial del PR en rojo. |
 | Quality Gate de CI y revisión de hotspots | Pendiente |
-| Antes y después | Registrados. El análisis posterior debe confirmar el cierre. |
+| Antes y después | Verificados. Siete incidencias cerradas en el análisis automático del PR. |
 
 [Solución de problemas de CI en SonarQube Cloud](https://docs.sonarsource.com/sonarqube-cloud/appendices/troubleshooting)

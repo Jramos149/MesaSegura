@@ -4,6 +4,8 @@ Repositorio público [Jyosedax/MesaSegura](https://github.com/Jyosedax/MesaSegur
 
 El [PR #1](https://github.com/Jyosedax/MesaSegura/pull/1) está abierto como borrador. En la [ejecución inicial](https://github.com/Jyosedax/MesaSegura/actions/runs/51227965647) pasaron las pruebas, Gitleaks y dependencias. Desde entonces se configuraron las variables públicas de Sonar. Falta el secreto de análisis, la aprobación de otro integrante y la ejecución aprobada en `main`.
 
+La [ejecución posterior a las correcciones](https://github.com/Jyosedax/MesaSegura/actions/runs/51229315809) mantuvo esos tres jobs en verde. El [análisis automático del PR](https://sonarcloud.io/dashboard?id=Jyosedax_MesaSegura&pullRequest=1) quedó en verde. El job obligatorio `sast` sigue bloqueado hasta configurar su secreto, por lo que `imagen` aún se omite.
+
 [Configuración del ruleset recuperada de GitHub](evidencias/ruleset-main.json). Dependabot alerts está activo. El entorno `production` está restringido a la rama `main`, exige aprobación del titular y bloquea la autoaprobación y las excepciones de administrador. Falta añadir a otro integrante autorizado antes del primer despliegue.
 
 El workflow ejecuta pruebas y sube cobertura. Sonar espera al Quality Gate. Gitleaks revisa todas las referencias disponibles y el HEAD con redacción. Su binario oficial tiene checksum verificado. pip-audit revisa dependencias. Trivy bloquea por HIGH o CRITICAL, incluso si el aviso aún no tiene corrección. El contenedor ejecuta como UID 10001. Dependabot revisa Python, Docker y Actions semanalmente. Los SHA de las Actions se resolvieron por la API de los repositorios oficiales de cada Action.
