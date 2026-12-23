@@ -135,7 +135,7 @@ jobs:
             -c "import fastapi, pydantic, uvicorn; print('Dependencias OK')"
 
       - name: Escanear imagen con Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@0.33.0
         with:
           image-ref: mesa:${{ github.sha }}
           format: table
